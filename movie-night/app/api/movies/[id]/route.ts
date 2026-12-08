@@ -11,13 +11,13 @@ export async function GET(
     const parsedId = parseId(id);
 
     if (parsedId === null) {
-      return jsonError("Invalid movie ID", 400);
+      return jsonError(400, "Invalid movie ID");
     }
 
     const movie = await getMovie(parsedId);
 
     if (!movie) {
-      return jsonError("Movie not found", 404);
+      return jsonError(404, "Movie not found");
     }
 
     return Response.json(movie);
