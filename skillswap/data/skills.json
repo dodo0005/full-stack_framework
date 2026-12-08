@@ -1,4 +1,3 @@
-
 [
   {
     "id": "1",
@@ -55,5 +54,13 @@
     "category": "Technology",
     "type": "wanted",
     "userId": "3"
+  },
+  {
+    "id": "8",
+    "title": "Test Skill",
+    "description": "A test skill for the API.",
+    "category": "Testing",
+    "type": "offered",
+    "userId": "1"
   }
 ]

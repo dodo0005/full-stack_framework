@@ -1,0 +1,3 @@
+module.exports=[37514,a=>{"use strict";var b=a.i(87924);a.s(["default",0,function({error:a,reset:c}){return(0,b.jsxs)("main",{className:"mx-auto w-full max-w-2xl p-8",children:[(0,b.jsxs)("div",{role:"alert",children:[(0,b.jsx)("h1",{className:"text-2xl font-bold",children:"The movies could not be loaded"}),(0,b.jsx)("p",{className:"mt-2",children:a.message||"Unknown error"})]}),(0,b.jsx)("button",{type:"button",onClick:()=>c(),className:"mt-4 rounded border px-4 py-2",children:"Try again"})]})}])}];
+
+//# sourceMappingURL=app_movies_error_tsx_0ofgjn2xosfd9._.js.map

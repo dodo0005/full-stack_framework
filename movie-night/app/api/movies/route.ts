@@ -1,6 +1,6 @@
 
 import { getMovies } from "@/lib/movies";
-import { jsonError, serverError } from "@/lib/http";
+import { serverError } from "@/lib/http";
 
 export async function GET(request: Request) {
   try {

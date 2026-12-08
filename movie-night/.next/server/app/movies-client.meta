@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/movies-client/layout,_N_T_/movies-client/page,_N_T_/movies-client"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/movies-client/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/f36b9f33d8a78e71910eef37e02d519391fcd9491a2688c72865ed9b551d2a07/$/movies-client",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/movies-client/page"
+    },
+    "isFallback": false
+  }
+}

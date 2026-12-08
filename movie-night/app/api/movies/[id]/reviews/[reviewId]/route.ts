@@ -39,7 +39,7 @@ export async function PUT(
     const movie = await getMovie(movieId);
     if (!movie) return jsonError(404, "Movie not found");
 
-    const review = await updateReview(reviewId, validation.data);
+    const review = await updateReview(movieId, reviewId, validation.data)
 
     if (!review || review.movieId !== movieId) {
       return jsonError(404, "Review not found");
@@ -76,7 +76,7 @@ export async function DELETE(
       return jsonError(404, "Review not found");
     }
 
-    await deleteReview(reviewId);
+    await deleteReview(movieId, reviewId)
 
     revalidatePath(`/movies/${movieId}`);
 

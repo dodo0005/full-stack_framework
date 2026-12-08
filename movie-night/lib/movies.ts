@@ -1,8 +1,8 @@
-
+// Session 9: PostgreSQL through Prisma replaces the JSON files, with the same functions.
 import "server-only";
-import path from "node:path";
 import { cache } from "react";
-import { readFile, writeFile } from "node:fs/promises";
+import { Prisma, type Review as ReviewRow } from "@/generated/prisma/client";
+import { prisma } from "@/lib/prisma";
 
 export type Movie = {
   id: number;
@@ -42,121 +42,101 @@ function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function read<T>(file: string): Promise<T> {
-  return JSON.parse(
-    await readFile(path.join(process.cwd(), "data", file), "utf8")
-  );
+// The row has a Date; the API and the pages use an ISO string
+function toReview(row: ReviewRow): Review {
+  return { ...row, createdAt: row.createdAt.toISOString() };
 }
 
-async function writeData<T>(file: string, data: T): Promise<void> {
-  const filePath = path.join(process.cwd(), "data", file);
-
-  await writeFile(
-    filePath,
-    `${JSON.stringify(data, null, 2)}\n`,
-    "utf8",
-  );
+// P2025: no row matches the where clause. P2003: the movieId points to no movie.
+function hasCode(err: unknown, code: "P2025" | "P2003"): boolean {
+  return err instanceof Prisma.PrismaClientKnownRequestError && err.code === code;
 }
 
 export async function getMovies(): Promise<Movie[]> {
   await wait(LATENCY_MS);
-  return read<Movie[]>("movies.json");
+  return prisma.movie.findMany({ orderBy: { id: "asc" } });
 }
 
-export const getMovie = cache(async (id: number) => {
+// cache(): generateMetadata and the page run one query per request, not two
+export const getMovie = cache(async (id: number): Promise<Movie | undefined> => {
   await wait(LATENCY_MS);
-  return (await read<Movie[]>("movies.json")).find(
-    (movie) => movie.id === id
-  );
+  return (await prisma.movie.findUnique({ where: { id } })) ?? undefined;
 });
 
 export async function getVotes(): Promise<VoteResults> {
   await wait(LATENCY_MS);
-  return {
-    votes: await read<Vote[]>("votes.json"),
-    countedAt: new Date().toISOString(),
-  };
+  const votes = await prisma.vote.findMany({ orderBy: { movieId: "asc" } });
+  return { votes, countedAt: new Date().toISOString() };
+}
+
+export async function getReviews(movieId: number): Promise<Review[]> {
+  const rows = await prisma.review.findMany({
+    where: { movieId },
+    orderBy: { createdAt: "asc" },
+  });
+  return rows.map(toReview);
 }
 
 export function parseId(value: string): number | null {
   return /^[1-9]\d*$/.test(value) ? Number(value) : null;
 }
 
-export async function addVote(movieId: number) {
-  const movie = await getMovie(movieId);
-
-  if (!movie) {
-    return undefined;
+export async function addVote(movieId: number): Promise<Vote | undefined> {
+  try {
+    return await prisma.vote.upsert({
+      where: { movieId },
+      create: { movieId, count: 1 },
+      update: { count: { increment: 1 } },
+    });
+  } catch (err) {
+    if (hasCode(err, "P2003")) return undefined;
+    throw err;
   }
-
-  const { votes } = await getVotes();
-
-  const existingVote = votes.find(
-    (vote) => vote.movieId === movieId,
-  );
-
-  if (existingVote) {
-    existingVote.count += 1;
-  } else {
-    votes.push({ movieId, count: 1 });
-  }
-
-  await writeData("votes.json", votes);
-
-  return votes.find((vote) => vote.movieId === movieId);
 }
 
 
-export async function getReviews(movieId: number): Promise<Review[]> {
-  const reviews = await read<Review[]>("reviews.json");
-  return reviews.filter((review) => review.movieId === movieId);
-}
-
-export async function getReview(reviewId: number): Promise<Review | undefined> {
-  const reviews = await read<Review[]>("reviews.json");
-  return reviews.find((review) => review.id === reviewId);
+export async function getReview(
+  reviewId: number,
+): Promise<Review | undefined> {
+  const row = await prisma.review.findUnique({ where: { id: reviewId } });
+  return row ? toReview(row) : undefined;
 }
 
 export async function createReview(
   movieId: number,
   input: ReviewInput,
 ): Promise<Review> {
-  const reviews = await read<Review[]>("reviews.json");
-
-  const review: Review = {
-    id: Math.max(0, ...reviews.map((item) => item.id)) + 1,
-    movieId,
-    ...input,
-    createdAt: new Date().toISOString(),
-  };
-
-  reviews.push(review);
-  await writeData("reviews.json", reviews);
-
-  return review;
+  return toReview(
+    await prisma.review.create({ data: { movieId, ...input } }),
+  );
 }
 
+// PUT replaces author, rating and text. undefined: no such review for this movie
 export async function updateReview(
+  movieId: number,
   reviewId: number,
   input: ReviewInput,
 ): Promise<Review | undefined> {
-  const reviews = await read<Review[]>("reviews.json");
-  const review = reviews.find((item) => item.id === reviewId);
-
-  if (!review) return undefined;
-
-  Object.assign(review, input);
-  await writeData("reviews.json", reviews);
-
-  return review;
+  try {
+    // movieId in the where: a review can't be changed through another movie's URL
+    return toReview(
+      await prisma.review.update({
+        where: { id: reviewId, movieId },
+        data: input,
+      }),
+    );
+  } catch (err) {
+    if (hasCode(err, "P2025")) return undefined;
+    throw err;
+  }
 }
 
-export async function deleteReview(reviewId: number): Promise<boolean> {
-  const reviews = await read<Review[]>("reviews.json");
-  const updatedReviews = reviews.filter((item) => item.id !== reviewId);
-
-  if (updatedReviews.length === reviews.length) return false;
-
-  await writeData("reviews.json", updatedReviews);
-  return true;
+export async function deleteReview(
+  movieId: number,
+  reviewId: number,
+): Promise<boolean> {
+  const { count } = await prisma.review.deleteMany({
+    where: { id: reviewId, movieId },
+  });
+  return count === 1;
 }

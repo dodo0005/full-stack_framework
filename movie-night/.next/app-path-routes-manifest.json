@@ -1,0 +1,15 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/api/movies/[id]/reviews/[reviewId]/route": "/api/movies/[id]/reviews/[reviewId]",
+  "/api/movies/[id]/reviews/route": "/api/movies/[id]/reviews",
+  "/api/movies/[id]/route": "/api/movies/[id]",
+  "/api/movies/route": "/api/movies",
+  "/api/votes/route": "/api/votes",
+  "/favicon.ico/route": "/favicon.ico",
+  "/movies-client/page": "/movies-client",
+  "/movies/[id]/page": "/movies/[id]",
+  "/movies/page": "/movies",
+  "/page": "/"
+}

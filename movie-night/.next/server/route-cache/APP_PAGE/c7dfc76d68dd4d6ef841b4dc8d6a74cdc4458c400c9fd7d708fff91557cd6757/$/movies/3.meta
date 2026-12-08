@@ -1,0 +1,1 @@
+{"headers":{"x-nextjs-stale-time":"300","x-next-cache-tags":"_N_T_/layout,_N_T_/movies/layout,_N_T_/movies/[id]/layout,_N_T_/movies/[id]/page,_N_T_/movies/3"},"segmentPaths":["/_tree","/_full","/movies/$d$id/__PAGE__"],"cacheControl":{"revalidate":false}}

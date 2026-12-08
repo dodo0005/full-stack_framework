@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/movies/layout,_N_T_/movies/[id]/layout,_N_T_/movies/[id]/page,_N_T_/movies/4"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/movies/$d$id/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/c7dfc76d68dd4d6ef841b4dc8d6a74cdc4458c400c9fd7d708fff91557cd6757/$/movies/4",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/movies/[id]/page"
+    },
+    "isFallback": false
+  }
+}

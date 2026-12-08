@@ -1,0 +1,1 @@
+{"kind":"FETCH","data":{"headers":{"connection":"keep-alive","content-type":"application/json","date":"Tue, 24 Nov 2026 10:41:57 GMT","keep-alive":"timeout=5","transfer-encoding":"chunked"},"body":"eyJpZCI6NCwidGl0bGUiOiJBbcOpbGllIiwieWVhciI6MjAwMSwiZ2VucmUiOiJDb21lZHkiLCJtaW51dGVzIjoxMjJ9","status":200,"url":"http://127.0.0.1:4001/api/movies/4"},"revalidate":31536000,"tags":[]}

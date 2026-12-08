@@ -133,3 +133,41 @@ The server-rendered pages can continue displaying previously generated HTML with
 The client-rendered page also needs the API because the browser fetches the movie data after the page loads.
 
 When the API is unavailable, the Next.js server logs a fetch error. The client page catches its failed request and displays an error message instead of crashing.
+
+
+lab 5 part 2
+
+1. The form only sends a rating from 1 to 5. Why does the API still validate the rating? Give a command that sends a rating of 7 without the form.
+
+The API must validate input because requests can be sent without using the form. A user can bypass browser-side restrictions and send invalid data directly to the endpoint. Server-side validation protects the data regardless of how the request is made.
+
+Example PowerShell command:
+
+Invoke-RestMethod -Uri "http://localhost:3000/api/movies/2/reviews" -Method Post -ContentType "application/json" -Body '{"author":"Test User","rating":7,"text":"This review has an invalid rating."}'
+
+Invoke-RestMethod : The remote server returned an error: (422) Unprocessable Entity.
+At line:1 char:1
++ Invoke-RestMethod -Uri "http://localhost:3000/api/movies/2/reviews" - ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod], WebException
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand
+
+2. /movies/2 is static. What happens to a new review without revalidatePath, and what does router.refresh() do, and not do?
+
+Without revalidatePath, the static movie page can continue showing its previously generated review list even though the new review has been saved in data/reviews.json. router.refresh() requests a fresh server render for the current route and updates the client UI, but it does not by itself invalidate the cached static page. revalidatePath is needed to invalidate that cached page.
+
+3. In session 9, Prisma replaces data/*.json. Which files of Movie Night change, and which do not?
+
+The data-access layer in lib/movies.ts changes to use Prisma instead of reading and writing JSON files. The API routes, validation helpers, and frontend components should mostly stay the same because they continue using the same data functions and API contracts.
+
+
+lab 6 
+
+1. Why does addVote use an atomic upsert instead of reading and updating the count in application code?
+
+Because the database performs the increment as one atomic operation. Concurrent requests therefore don't overwrite one another or lose votes.
+
+2. After cloning the project, what commands create the database and populate it?
+- docker compose up -d — starts PostgreSQL.
+- npx prisma migrate dev — creates the database tables from the Prisma schema.
+- npm run reset-data — runs the seed script to populate the tables.

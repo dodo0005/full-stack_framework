@@ -11,9 +11,7 @@ export default function MoviesClientPage() {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    setMovies(null);
-    setFailed(false);
-
+    let cancelled = false;
     const query = genre ? `?genre=${encodeURIComponent(genre)}` : "";
 
     fetch(`/api/movies${query}`)
@@ -23,8 +21,21 @@ export default function MoviesClientPage() {
         }
         return res.json();
       })
-      .then((data: Movie[]) => setMovies(data))
-      .catch(() => setFailed(true));
+      .then((data: Movie[]) => {
+        if (!cancelled) {
+          setMovies(data);
+          setFailed(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setFailed(true);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [genre]);
 
   return (
