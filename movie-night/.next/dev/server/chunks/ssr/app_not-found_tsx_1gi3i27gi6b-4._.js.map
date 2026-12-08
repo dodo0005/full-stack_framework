@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/User/Documents/full-stack_framework/lab-1-files/movie-night/app/not-found.tsx"],"sourcesContent":["\r\nimport type { Metadata } from \"next\";\r\nimport Link from \"next/link\";\r\n\r\nexport const metadata: Metadata = {\r\n  title: \"Page not found\",\r\n};\r\n\r\nexport default function NotFound() {\r\n  return (\r\n    <main className=\"mx-auto w-full max-w-2xl p-8\">\r\n      <h1 className=\"text-3xl font-bold\">Page not found</h1>\r\n      <p className=\"mt-2\">This page does not exist.</p>\r\n      <Link href=\"/movies\" className=\"mt-6 inline-block underline\">\r\n        See all movies\r\n      </Link>\r\n    </main>\r\n  );\r\n}\r\n"],"names":["metadata","title","NotFound","className","href"],"mappings":";;;;;;;AAEA;;;AAEO,MAAMA,WAAqB;IAChCC,OAAO;AACT;AAEe,SAASC;IACtB,qBACE,8OAAC;QAAKC,WAAU;;0BACd,8OAAC;gBAAGA,WAAU;0BAAqB;;;;;;0BACnC,8OAAC;gBAAEA,WAAU;0BAAO;;;;;;0BACpB,8OAAC,0LAAI;gBAACC,MAAK;gBAAUD,WAAU;0BAA8B;;;;;;;;;;;;AAKnE"}}]
-}

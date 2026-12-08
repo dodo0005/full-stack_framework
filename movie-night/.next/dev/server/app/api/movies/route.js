@@ -1,6 +1,0 @@
-var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/movies/route.js")
-R.c("server/chunks/node_modules_next_1xf9g0l94pyxe._.js")
-R.c("server/chunks/[root-of-the-server]__0uso8cqh9e51e._.js")
-R.c("server/chunks/_next-internal_server_app_api_movies_route_actions_00zakztz8-kqx.js")
-R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/movies/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
-module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/movies/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

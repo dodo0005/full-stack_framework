@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 46, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/User/Documents/full-stack_framework/lab-1-files/movie-night/components/nav-link.tsx"],"sourcesContent":["\"use client\";\r\n\r\nimport Link from \"next/link\";\r\nimport { usePathname } from \"next/navigation\";\r\n\r\n// Client Component: usePathname reads the current URL\r\nexport function NavLink({ href, children }: { href: string; children: React.ReactNode }) {\r\n  const pathname = usePathname();\r\n  const isPage = pathname === href;\r\n  const isInSection = pathname.startsWith(`${href}/`);\r\n\r\n  return (\r\n    <Link\r\n      href={href}\r\n      aria-current={isPage ? \"page\" : isInSection ? \"true\" : undefined}\r\n      className=\"hover:underline aria-[current=page]:font-bold aria-[current=true]:font-bold\"\r\n    >\r\n      {children}\r\n    </Link>\r\n  );\r\n}"],"names":["NavLink","href","children","pathname","isPage","isInSection","startsWith","undefined","className"],"mappings":";;;;;AAEA;AACA;AAHA;;;;AAMO,SAASA,QAAQ,EAAEC,IAAI,EAAEC,QAAQ,EAA+C;IACrF,MAAMC,WAAW,IAAA,iJAAW;IAC5B,MAAMC,SAASD,aAAaF;IAC5B,MAAMI,cAAcF,SAASG,UAAU,CAAC,GAAGL,KAAK,CAAC,CAAC;IAElD,qBACE,8OAAC,uKAAI;QACHA,MAAMA;QACN,gBAAcG,SAAS,SAASC,cAAc,SAASE;QACvDC,WAAU;kBAETN;;;;;;AAGP"}}]
-}

@@ -1,0 +1,17 @@
+# Next.js generated files
+/movie-night/.next/
+/movie-night/out/
+
+# Dependencies
+/movie-night/node_modules/
+
+# Environment variables
+/movie-night/.env
+/movie-night/.env.*
+!/movie-night/.env.example
+
+# Prisma generated client
+/movie-night/generated/
+
+# Miscellaneous
+.DS_Store

@@ -1,3 +1,0 @@
-module.exports=[43770,a=>{"use strict";var b=a.i(7997);a.s(["default",0,function({children:a}){return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)("aside",{"aria-label":"Notes",className:"mx-auto w-full max-w-2xl px-8 pt-6",children:(0,b.jsxs)("label",{className:"flex items-center gap-2 text-sm",children:["Notes for tonight",(0,b.jsx)("input",{type:"text",className:"rounded border px-2 py-1"})]})}),a]})}])},77329,function(a){a.n(a.i(43770))}];
-
-//# sourceMappingURL=app_movies_layout_tsx_10n0fiive2o2k._.js.map
